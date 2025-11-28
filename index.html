@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Condominio - V9 (Registro y Roles)</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Estilos para el Login/Registro */
+        .login-container {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .login-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transition: height 0.3s ease;
+        }
+
+        .login-box .section-title {
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            border-bottom: none;
+            text-align: left;
+        }
+        
+        /* Estilos del sistema */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--secondary-color);
+        }
+        
+        #logout-btn {
+            background-color: var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px;
+        }
+        
+        .sidebar h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 10px;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px;
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-right: 5px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        table th, table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 600px;
+            margin-top: 10px;
+            z-index: 1000;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .toggle-form-link {
+            color: var(--secondary-color);
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+            margin-top: 15px;
+            display: block;
+        }
+
+.status-gasto {
+    color: var(--primary-color); /* Usamos el color principal (azul oscuro fuerte) */
+    font-weight: bold; /* Lo ponemos en negrita para que destaque */
+    background-color: var(--light-color); /* Opcional: un fondo ligero para mayor visibilidad */
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+    </style>
+</head>
+<body>
+    
+    <div id="notification-bar" class="alert hidden"></div>
+    
+    <div id="login-container" class="login-container">
+        <div class="login-box">
+            
+            <div id="login-form-wrapper">
+                <h2 class="section-title"><center>Acceso al Sistema</center></h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Usuario</label>
+                        <input type="text" id="username" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" class="form-control" required>
+                    </div>
+                    <div id="login-message" class="alert alert-danger hidden"></div> 
+                    <button type="submit" class="btn" style="width: 100%;">Iniciar Sesión</button>
+                    
+                    <span id="toggle-register" class="toggle-form-link">¿No tienes cuenta? Regístrate aquí</span>
+                    
+                </form>
+            </div>
+            
+            <div id="register-form-wrapper" class="hidden">
+                <h2 class="section-title">Registro de Residente</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-username">Nuevo Usuario</label>
+                        <input type="text" id="reg-username" class="form-control" required minlength="4">
+                        <small style="color: #666;">Se recomienda usar el número de apartamento o casa.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Contraseña</label>
+                        <input type="password" id="reg-password" class="form-control" required minlength="4">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm-password">Confirmar Contraseña</label>
+                        <input type="password" id="reg-confirm-password" class="form-control" required minlength="4">
+                    </div>
+                    <div id="register-message" class="alert alert-danger hidden"></div> 
+                    <button type="submit" class="btn btn-success" style="width: 100%;">Registrarme</button>
+                    
+                    <span id="toggle-login" class="toggle-form-link">Ya tengo cuenta Volver</span>
+                </form>
+            </div>
+            </div>
+    </div>
+    <div id="system-content" class="system-content hidden">
+
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">Sistema Condominio</div>
+                    <nav>
+                        <ul>
+                            <li><a href="#" class="nav-link active" data-section="dashboard">Inicio</a></li>
+                            <li><a href="#" class="nav-link" data-section="areas">Áreas Comunes</a></li>
+                            <li><a href="#" class="nav-link" data-section="finanzas">Finanzas</a></li>
+                            <li><a href="#" class="nav-link" data-section="personal">Personal</a></li>
+                            <li><a href="#" class="nav-link" data-section="reglamento">Reglamento</a></li>
+                            <li><a href="#" id="logout-btn" class="btn btn-danger">Cerrar Sesión</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="main-content">
+                <aside class="sidebar">
+                    <h3>Menú Principal</h3>
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="menu-link active" data-section="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="menu-link" data-section="areas">Áreas Comunes</a></li>
+                        <li><a href="#" class="menu-link" data-section="finanzas">Gestión Financiera</a></li>
+                        <li><a href="#" class="menu-link" data-section="personal">Gestión de Personal</a></li>
+                        <li><a href="#" class="menu-link" data-section="reglamento">Cumplimiento del Reglamento</a></li>
+                        <li><a href="#" class="menu-link" data-section="residentes">Residentes</a></li>
+                        <li><a href="#" class="menu-link" data-section="reportes">Reportes</a></li>
+                    </ul>
+                </aside>
+                
+                <main class="content">
+                    <section id="dashboard" class="content-section">
+                        <h2 class="section-title">Dashboard</h2>
+                        
+                        <div class="card-grid">
+                            <div class="card">
+                                <h3>Estado Financiero</h3>
+                                <p>Balance actual: $<span id="balance-actual">0.00</span></p>
+                                <p>Cuotas pendientes: <span id="cuotas-pendientes">0</span></p>
+                                
+                            </div>
+                            <div class="card">
+                                <h3>Mantenimiento</h3>
+                                <p>Solicitudes pendientes: <span id="solicitudes-pendientes">0</span></p>
+                                <p>Áreas en mantenimiento: <span id="areas-mantenimiento">0</span></p>
+                               
+                            </div>
+                            <div class="card">
+                                <h3>Incidencias</h3>
+                                <p>Incidencias reportadas: <span id="incidencias-reportadas">0</span></p>
+                                <p>Incidencias resueltas: <span id="incidencias-resueltas">0</span></p>
+                              
+                            </div>
+                            <div class="card hidden" id="card-cambio-password">
+                                <h3>Cambiar contraseña (Admin)</h3>
+                                <form id="form-cambiar-password">
+                                    <div class="form-group">
+                                        <label for="current-password">Contraseña Actual</label>
+                                        <input type="password" id="current-password" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="new-password">Nueva Contraseña</label>
+                                        <input type="password" id="new-password" class="form-control" required minlength="4">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirm-new-password">Confirmar Nueva Contraseña</label>
+                                        <input type="password" id="confirm-new-password" class="form-control" required minlength="4">
+                                    </div>
+                                    <button type="submit" class="btn btn-danger" id="btn-cambiar-password">Cambiar Contraseña</button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section id="areas" class="content-section hidden">
+                        <h2 class="section-title">Gestión de Áreas Comunes</h2>
+                        
+                        <div class="card" id="card-mantenimiento-registro"> 
+                            <h3>Registrar Mantenimiento</h3>
+                            <form id="form-mantenimiento">
+                                <div class="form-group">
+                                    <label for="area-mantenimiento">Área</label>
+                                    <select id="area-mantenimiento" class="form-control" required>
+                                        <option value="">Seleccione un área</option>
+                                        <option value="Piscina">Piscina</option>
+                                        <option value="Gimnasio">Gimnasio</option>
+                                        <option value="Salón Social">Salón Social</option>
+                                        <option value="Parque Infantil">Parque Infantil</option>
+                                        <option value="Estacionamiento">Estacionamiento</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fecha-mantenimiento">Fecha de Mantenimiento</label>
+                                    <input type="date" id="fecha-mantenimiento" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="descripcion-mantenimiento">Descripción</label>
+                                    <textarea id="descripcion-mantenimiento" class="form-control" rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn">Registrar Mantenimiento</button>
+                            </form>
+                        </div>
+                        
+                        <h3 class="section-title">Historial de Mantenimiento</h3>
+                        <div class="form-group">
+                            <label for="filtro-mantenimiento">Buscar Mantenimiento</label>
+                            <input type="text" id="filtro-mantenimiento" class="form-control" placeholder="Escriba Área, Estado o Descripción...">
+                        </div>
+                        <table id="tabla-mantenimiento">
+                            <thead>
+                                <tr>
+                                    <th>Área</th>
+                                    <th>Fecha</th>
+                                    <th>Descripción</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </section>
+                    
+                    <section id="finanzas" class="content-section hidden">
+                        <h2 class="section-title">Gestión Financiera</h2>
+                        
+                        <div class="card-grid">
+                            <div class="card" id="card-cuota-registro">
+                                <h3>Registrar Cuota</h3>
+                                <form id="form-cuota">
+                                    <div class="form-group">
+                                        <label for="residente-cuota">Residente</label>
+                                        <select id="residente-cuota" class="form-control" required>
+                                            <option value="">Seleccione residente</option>
+                                            </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="monto-cuota">Monto</label>
+                                        <input type="number" id="monto-cuota" class="form-control" step="0.01" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="fecha-cuota">Fecha de Vencimiento</label>
+                                        <input type="date" id="fecha-cuota" class="form-control" required>
+                                    </div>
+                                    <button type="submit" class="btn">Registrar Cuota</button>
+                                </form>
+                            </div>
+                            
+                            <div class="card" id="card-gasto-registro">
+                                <h3>Registrar Gasto</h3>
+                                <form id="form-gasto">
+                                    <div class="form-group">
+                                        <label for="concepto-gasto">Concepto</label>
+                                        <input type="text" id="concepto-gasto" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="monto-gasto">Monto</label>
+                                        <input type="number" id="monto-gasto" class="form-control" step="0.01" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="fecha-gasto">Fecha</label>
+                                        <input type="date" id="fecha-gasto" class="form-control" required>
+                                    </div>
+                                    <button type="submit" class="btn">Registrar Gasto</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <h3 class="section-title">Estado Financiero</h3>
+                        <div class="card">
+                            <div id="resumen-financiero">
+                                <p>Ingresos Totales : $<span id="ingresos-totales">0.00</span></p>
+                                <p>Gastos Totales: $<span id="gastos-totales">0.00</span></p>
+                                <p style="font-size: 1.2em; font-weight: bold;">Balance: $<span id="balance-total">0.00</span></p>
+                            </div>
+                        </div>
+                        
+                        <h3 class="section-title">Cuotas Pendientes</h3>
+                        <div class="form-group">
+                            <label for="filtro-cuotas">Buscar Cuota</label>
+                            <input type="text" id="filtro-cuotas" class="form-control" placeholder="Escriba Residente o Estado...">
+                        </div>
+                        <table id="tabla-cuotas">
+                            <thead>
+                                <tr>
+                                    <th>Residente</th>
+                                    <th>Monto</th>
+                                    <th>Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </section>
+                    
+                    <section id="personal" class="content-section hidden">
+                        <h2 class="section-title">Gestión de Personal</h2>
+                        
+                        <div class="card" id="card-empleado-registro">
+                            <h3>Registrar Empleado</h3>
+                            <form id="form-empleado">
+                                <div class="form-group">
+                                    <label for="nombre-empleado">Nombre</label>
+                                    <input type="text" id="nombre-empleado" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cargo-empleado">Cargo</label>
+                                    <select id="cargo-empleado" class="form-control" required>
+                                        <option value="">Seleccione cargo</option>
+                                        <option value="Limpieza">Limpieza</option>
+                                        <option value="Mantenimiento">Mantenimiento</option>
+                                        <option value="Vigilancia">Vigilancia</option>
+                                        <option value="Administración">Administración</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="salario-empleado">Salario</label>
+                                    <input type="number" id="salario-empleado" class="form-control" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fecha-contratacion">Fecha de Contratación</label>
+                                    <input type="date" id="fecha-contratacion" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn">Registrar Empleado</button>
+                            </form>
+                        </div>
+                        
+                        <h3 class="section-title">Lista de Empleados</h3>
+                        <div class="form-group">
+                            <label for="filtro-empleados">Buscar Empleado</label>
+                            <input type="text" id="filtro-empleados" class="form-control" placeholder="Escriba Nombre o Cargo...">
+                        </div>
+                        <table id="tabla-empleados">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Cargo</th>
+                                    <th>Salario</th>
+                                    <th>Fecha Contratación</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </section>
+                    
+                    <section id="reglamento" class="content-section hidden">
+                        <h2 class="section-title">Cumplimiento del Reglamento</h2>
+                        
+                        <div class="card" id="card-incidencia-registro">
+                            <h3>Registrar Incidencia</h3>
+                            <form id="form-incidencia">
+                                <div class="form-group">
+                                    <label for="residente-incidencia">Residente</label>
+                                    <select id="residente-incidencia" class="form-control" required>
+                                        <option value="">Seleccione residente</option>
+                                        </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tipo-incidencia">Tipo de Incidencia</label>
+                                    <select id="tipo-incidencia" class="form-control" required>
+                                        <option value="">Seleccione tipo</option>
+                                        <option value="Ruido">Ruido excesivo</option>
+                                        <option value="Mascotas">Mascotas sin control</option>
+                                        <option value="Estacionamiento">Uso indebido de estacionamiento</option>
+                                        <option value="Áreas Comunes">Mal uso de áreas comunes</option>
+                                        <option value="Basura">Manejo inadecuado de basura</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="descripcion-incidencia">Descripción</label>
+                                    <textarea id="descripcion-incidencia" class="form-control" rows="3" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fecha-incidencia">Fecha</label>
+                                    <input type="date" id="fecha-incidencia" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn">Registrar Incidencia</button>
+                            </form>
+                        </div>
+                        
+                        <h3 class="section-title">Incidencias Registradas</h3>
+                        <div class="form-group">
+                            <label for="filtro-incidencias">Buscar Incidencia</label>
+                            <input type="text" id="filtro-incidencias" class="form-control" placeholder="Escriba Residente o Tipo...">
+                        </div>
+                        <table id="tabla-incidencias">
+                            <thead>
+                                <tr>
+                                    <th>Residente</th>
+                                    <th>Tipo</th>
+                                    <th>Descripción</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </section>
+                    
+                    <section id="residentes" class="content-section hidden">
+                        <h2 class="section-title">Padrón de Residentes</h2>
+                        
+                        <div class="card" id="card-residente-registro">
+                            <h3>Registrar Residente</h3>
+                            <form id="form-residente">
+                                <div class="form-group">
+                                    <label for="nombre-residente">Nombre Completo</label>
+                                    <input type="text" id="nombre-residente" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="unidad-residente">Unidad / Apartamento</label>
+                                    <input type="text" id="unidad-residente" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rol-residente">Rol</label>
+                                    <select id="rol-residente" class="form-control" required>
+                                        <option value="">Seleccione rol</option>
+                                        <option value="Propietario">Propietario</option>
+                                        <option value="Arrendatario">Arrendatario</option>
+                                        <option value="Familiar">Familiar</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefono-residente">Teléfono</label>
+                                    <input type="tel" id="telefono-residente" class="form-control">
+                                </div>
+                                <button type="submit" class="btn">Registrar Residente</button>
+                            </form>
+                        </div>
+                        
+                        <h3 class="section-title">Lista de Residentes</h3>
+                        <div class="form-group">
+                            <label for="filtro-residentes">Buscar Residente</label>
+                            <input type="text" id="filtro-residentes" class="form-control" placeholder="Escriba Nombre, Unidad o Teléfono...">
+                        </div>
+                        <table id="tabla-residentes">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Unidad</th>
+                                    <th>Rol</th>
+                                    <th>Teléfono</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </section>
+                    
+                    <section id="reportes" class="content-section hidden">
+                        <h2 class="section-title">Reportes y Estadísticas</h2>
+                        
+                        <div class="card-grid">
+                            <div class="card">
+                                <h3>Cartera Vencida (Morosidad)</h3>
+                                <p>Residentes con cuotas pendientes: <span id="morosos-count">0</span></p>
+                                <p>Monto total adeudado: $<span id="morosos-monto">0.00</span></p>
+                            </div>
+                            <div class="card">
+                                <h3>Balance Neto</h3>
+                                <p>Ingresos del mes: $<span id="reporte-ingresos">0.00</span></p>
+                                <p>Gastos del mes: $<span id="reporte-gastos">0.00</span></p>
+                                <p>Balance: $<span id="reporte-balance">0.00</span></p>
+                            </div>
+                            <div class="card">
+                                <h3>Gestión Operacional</h3>
+                                <p>Mantenimientos completados (Mes): <span id="reporte-mantenimiento-ok">0</span></p>
+                                <p>Incidencias resueltas (Mes): <span id="reporte-incidencias-ok">0</span></p>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="container">
+                <p>Sistema de Gestión Condominio &copy; 2023</p>
+            </div>
+        </footer>
+
+    </div>
+    <script>
+        // --- 1. Variables Globales y Datos ---
+        let Mantenimientos = [];
+        let Cuotas = [];
+        let Empleados = [];
+        let Incidencias = [];
+        let ResidentesData = []; // Nuevo array para guardar datos de residentes
+        const RESIDENTES = ['Juan Pérez (Apto 101)', 'María García (Apto 102)', 'Carlos López (Apto 201)', 'Ana Martínez (Apto 202)'];
+        const GASTOS_FIJOS = 3200.00;
+
+        // Estructura de USERS incluye el rol
+        let USERS = {}; 
+
+        // Variables para el modo Edición
+        let idEditandoMantenimiento = null;
+        let idEditandoCuota = null;
+        let idEditandoEmpleado = null;
+        let idEditandoIncidencia = null;
+        let idEditandoResidente = null;
+        
+        let userRole = null; 
+        let currentUsername = null; // Para saber quién está logueado
+
+        // --- 2. Funciones de Persistencia (localStorage) ---
+
+        /** Guarda los arrays de datos en localStorage */
+        function guardarDatos() {
+            localStorage.setItem('mantenimientos', JSON.stringify(Mantenimientos));
+            localStorage.setItem('cuotas', JSON.stringify(Cuotas));
+            localStorage.setItem('empleados', JSON.stringify(Empleados));
+            localStorage.setItem('incidencias', JSON.stringify(Incidencias));
+            localStorage.setItem('residentes', JSON.stringify(ResidentesData)); // Guardar residentes
+            localStorage.setItem('users', JSON.stringify(USERS));
+        }
+
+        /** Carga los datos de localStorage o usa datos de ejemplo */
+        function cargarDatosIniciales() {
+            Mantenimientos = JSON.parse(localStorage.getItem('mantenimientos')) || [
+                { id: 1, area: 'Piscina', fecha: '2023-10-15', descripcion: 'Limpieza y tratamiento de agua', estado: 'Completado' },
+                { id: 2, area: 'Gimnasio', fecha: '2023-10-20', descripcion: 'Revisión de equipos', estado: 'Pendiente' }
+            ];
+            Cuotas = JSON.parse(localStorage.getItem('cuotas')) || [
+                { id: 1, residente: 'Juan Pérez (Apto 101)', monto: 150.00, vencimiento: '2023-11-05', estado: 'Pendiente' },
+                { id: 2, residente: 'María García (Apto 102)', monto: 150.00, vencimiento: '2023-11-05', estado: 'Pagada' }
+            ];
+            Empleados = JSON.parse(localStorage.getItem('empleados')) || [
+                { id: 1, nombre: 'Roberto Silva', cargo: 'Limpieza', salario: 1200.00, fechaContratacion: '2023-01-15' },
+                { id: 2, nombre: 'Luisa Fernández', cargo: 'Vigilancia', salario: 1500.00, fechaContratacion: '2023-03-10' }
+            ];
+            Incidencias = JSON.parse(localStorage.getItem('incidencias')) || [
+                { id: 1, residente: 'Carlos López (Apto 201)', tipo: 'Ruido', descripcion: 'Música alta después de las 10 PM', fecha: '2023-10-18', estado: 'Pendiente' },
+                { id: 2, residente: 'Ana Martínez (Apto 202)', tipo: 'Mascotas', descripcion: 'Mascota sin correa en áreas comunes', fecha: '2023-10-22', estado: 'Resuelta' }
+            ];
+            
+            // NUEVO: Cargar/Inicializar Residentes
+            ResidentesData = JSON.parse(localStorage.getItem('residentes')) || [
+                { id: 1, nombre: 'Juan Pérez', unidad: 'Apto 101', rol: 'Propietario', telefono: '555-101-001' },
+                { id: 2, nombre: 'María García', unidad: 'Apto 102', rol: 'Arrendatario', telefono: '555-102-002' },
+                { id: 3, nombre: 'Carlos López', unidad: 'Apto 201', rol: 'Propietario', telefono: '555-201-003' },
+                { id: 4, nombre: 'Ana Martínez', unidad: 'Apto 202', rol: 'Familiar', telefono: '555-202-004' }
+            ];
+            
+            // Cargar/Inicializar USERS con el objeto de rol/password
+            USERS = JSON.parse(localStorage.getItem('users')) || {
+                'admin': {password: '1234', role: 'admin'},
+                'staff': {password: 'staffpass', role: 'staff'}
+            };
+
+            guardarDatos(); 
+
+            // Cargar residentes en los select de Cuotas e Incidencias (usando ResidentesData)
+            actualizarSelectsResidentes();
+        }
+        
+        function actualizarSelectsResidentes() {
+            // Generar la lista de residentes en el formato 'Nombre (Unidad)'
+            const residentesFormat = ResidentesData.map(r => `${r.nombre} (${r.unidad})`);
+
+            const selectsResidentes = document.querySelectorAll('#residente-cuota, #residente-incidencia');
+            selectsResidentes.forEach(select => {
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">Seleccione residente</option>';
+                residentesFormat.forEach(residente => {
+                    select.innerHTML += `<option value="${residente}">${residente}</option>`;
+                });
+                // Intentar restaurar el valor seleccionado
+                if (currentValue && residentesFormat.includes(currentValue)) {
+                    select.value = currentValue;
+                }
+            });
+        }
+
+
+        // --- 3. Funciones de Notificación y Utilidad ---
+
+        function mostrarNotificacion(mensaje, tipo) {
+            const bar = document.getElementById('notification-bar');
+            bar.textContent = mensaje;
+            bar.className = `alert alert-${tipo}`;
+            bar.classList.remove('hidden');
+            
+            setTimeout(() => {
+                bar.classList.add('hidden');
+            }, 5000);
+        }
+
+        // --- 4. Funciones de Lógica de Negocio y CRUD ---
+
+        // ---- Mantenimiento ----
+
+        function registrarMantenimiento() {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden registrar/editar mantenimiento.', 'danger');
+                return;
+            }
+
+            const area = document.getElementById('area-mantenimiento').value;
+            const fecha = document.getElementById('fecha-mantenimiento').value;
+            const descripcion = document.getElementById('descripcion-mantenimiento').value;
+            
+            if (idEditandoMantenimiento) {
+                // Modo Edición
+                const index = Mantenimientos.findIndex(m => m.id === idEditandoMantenimiento);
+                if (index !== -1) {
+                    Mantenimientos[index].area = area;
+                    Mantenimientos[index].fecha = fecha;
+                    Mantenimientos[index].descripcion = descripcion;
+                    mostrarNotificacion('Mantenimiento actualizado exitosamente.', 'success');
+                }
+                idEditandoMantenimiento = null;
+            } else {
+                // Modo Registro Nuevo
+                const nuevoId = Mantenimientos.length > 0 ? Math.max(...Mantenimientos.map(m => m.id)) + 1 : 1;
+                const nuevoMantenimiento = { id: nuevoId, area, fecha, descripcion, estado: 'Pendiente' };
+                Mantenimientos.push(nuevoMantenimiento);
+                mostrarNotificacion('Mantenimiento registrado exitosamente.', 'success');
+            }
+
+            guardarDatos();
+            renderizarTablas();
+            actualizarResumenDashboard();
+            document.getElementById('form-mantenimiento').reset();
+            document.querySelector('#card-mantenimiento-registro h3').textContent = 'Registrar Mantenimiento';
+            document.querySelector('#form-mantenimiento button').textContent = 'Registrar Mantenimiento';
+        }
+
+        function cargarMantenimientoParaEditar(id) {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden editar mantenimiento.', 'danger');
+                return;
+            }
+
+            const mantenimiento = Mantenimientos.find(m => m.id === id);
+            if (mantenimiento) {
+                idEditandoMantenimiento = id;
+                document.getElementById('area-mantenimiento').value = mantenimiento.area;
+                document.getElementById('fecha-mantenimiento').value = mantenimiento.fecha;
+                document.getElementById('descripcion-mantenimiento').value = mantenimiento.descripcion;
+                
+                // Cambiar el texto del formulario
+                document.querySelector('#card-mantenimiento-registro h3').textContent = 'Editar Mantenimiento (ID: ' + id + ')';
+                document.querySelector('#form-mantenimiento button').textContent = 'Guardar Cambios';
+            }
+        }
+
+        function eliminarMantenimiento(id) {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden eliminar mantenimiento.', 'danger');
+                return;
+            }
+
+            if (confirm('¿Está seguro de eliminar este registro de mantenimiento?')) {
+                Mantenimientos = Mantenimientos.filter(m => m.id !== id);
+                guardarDatos();
+                renderizarTablas();
+                actualizarResumenDashboard();
+                mostrarNotificacion('Mantenimiento eliminado exitosamente.', 'success');
+            }
+        }
+
+        function marcarMantenimientoCompletado(id) {
+            // Permitir a Admin y Staff
+            if (userRole !== 'admin' && userRole !== 'staff') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores o Staff pueden completar mantenimiento.', 'danger');
+                return;
+            }
+
+            const mantenimiento = Mantenimientos.find(m => m.id === id);
+            if (mantenimiento && mantenimiento.estado !== 'Completado') {
+                mantenimiento.estado = 'Completado';
+                guardarDatos();
+                renderizarTablas(); // ⬅️ IMPORTANTE: Llama para ocultar el completado
+                actualizarResumenDashboard();
+                mostrarNotificacion('Mantenimiento marcado como completado.', 'success');
+            } else if (mantenimiento) {
+                mostrarNotificacion('Este mantenimiento ya estaba completado.', 'warning');
+            }
+        }
+
+        // Funciones de Cuota (Respetando roles)
+        function registrarCuota() {
+             // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden registrar/editar cuotas.', 'danger');
+                return;
+            }
+
+            const residente = document.getElementById('residente-cuota').value;
+            const monto = parseFloat(document.getElementById('monto-cuota').value);
+            const vencimiento = document.getElementById('fecha-cuota').value;
+            
+            if (idEditandoCuota) {
+                const index = Cuotas.findIndex(c => c.id === idEditandoCuota);
+                if (index !== -1) {
+                    Cuotas[index].residente = residente;
+                    Cuotas[index].monto = monto;
+                    Cuotas[index].vencimiento = vencimiento;
+                    mostrarNotificacion('Cuota actualizada exitosamente.', 'success');
+                }
+                idEditandoCuota = null;
+            } else {
+                const nuevoId = Cuotas.length > 0 ? Math.max(...Cuotas.map(c => c.id)) + 1 : 1;
+                const nuevaCuota = { id: nuevoId, residente, monto, vencimiento, estado: 'Pendiente' };
+                Cuotas.push(nuevaCuota);
+                mostrarNotificacion('Cuota registrada exitosamente.', 'success');
+            }
+            guardarDatos();
+            renderizarTablas();
+            actualizarResumenDashboard();
+            document.getElementById('form-cuota').reset();
+            document.querySelector('#card-cuota-registro h3').textContent = 'Registrar Cuota';
+            document.querySelector('#form-cuota button').textContent = 'Registrar Cuota';
+        }
+
+        function cargarCuotaParaEditar(id) {
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden editar cuotas.', 'danger');
+                return;
+            }
+            const cuota = Cuotas.find(c => c.id === id);
+            if (cuota) {
+                idEditandoCuota = id;
+                document.getElementById('residente-cuota').value = cuota.residente;
+                document.getElementById('monto-cuota').value = cuota.monto;
+                document.getElementById('fecha-cuota').value = cuota.vencimiento;
+                document.querySelector('#card-cuota-registro h3').textContent = 'Editar Cuota (ID: ' + id + ')';
+                document.querySelector('#form-cuota button').textContent = 'Guardar Cambios';
+            }
+        }
+
+        function eliminarCuota(id) {
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden eliminar cuotas.', 'danger');
+                return;
+            }
+            if (confirm('¿Está seguro de eliminar esta cuota?')) {
+                Cuotas = Cuotas.filter(c => c.id !== id);
+                guardarDatos();
+                renderizarTablas();
+                actualizarResumenDashboard();
+                mostrarNotificacion('Cuota eliminada exitosamente.', 'success');
+            }
+        }
+
+        function marcarCuotaPagada(id) {
+             // Permitir a Admin y Staff
+            if (userRole !== 'admin' && userRole !== 'staff') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores o Staff pueden marcar cuotas como pagadas.', 'danger');
+                return;
+            }
+            const cuota = Cuotas.find(c => c.id === id);
+            if (cuota && cuota.estado !== 'Pagada') {
+                cuota.estado = 'Pagada';
+                guardarDatos();
+                renderizarTablas();
+                actualizarResumenDashboard();
+                mostrarNotificacion('Cuota marcada como Pagada.', 'success');
+            } else if (cuota) {
+                mostrarNotificacion('Esta cuota ya estaba pagada.', 'warning');
+            }
+        }
+
+        // Función de Gasto (Solo admin puede registrar)
+        function registrarGasto() {
+             if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden registrar gastos.', 'danger');
+                return;
+            }
+            const concepto = document.getElementById('concepto-gasto').value;
+            const monto = parseFloat(document.getElementById('monto-gasto').value);
+            const fecha = document.getElementById('fecha-gasto').value;
+            // En este ejemplo, el gasto se registra en la lista de Cuotas como un gasto negativo para simplificar el cálculo de balance.
+            const nuevoId = Cuotas.length > 0 ? Math.max(...Cuotas.map(c => c.id)) + 1 : 1;
+            const nuevoGasto = { id: nuevoId, residente: 'Gasto: ' + concepto, monto: -monto, vencimiento: fecha, estado: 'Pagada' };
+            Cuotas.push(nuevoGasto);
+
+            guardarDatos();
+            renderizarTablas();
+            actualizarResumenDashboard();
+            document.getElementById('form-gasto').reset();
+            mostrarNotificacion('Gasto registrado exitosamente.', 'success');
+        }
+
+        // Funciones de Empleados (Solo admin puede gestionar)
+        function registrarEmpleado() {
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden registrar/editar empleados.', 'danger');
+                return;
+            }
+            const nombre = document.getElementById('nombre-empleado').value;
+            const cargo = document.getElementById('cargo-empleado').value;
+            const salario = parseFloat(document.getElementById('salario-empleado').value);
+            const fechaContratacion = document.getElementById('fecha-contratacion').value;
+            
+            if (idEditandoEmpleado) {
+                const index = Empleados.findIndex(e => e.id === idEditandoEmpleado);
+                if (index !== -1) {
+                    Empleados[index].nombre = nombre;
+                    Empleados[index].cargo = cargo;
+                    Empleados[index].salario = salario;
+                    Empleados[index].fechaContratacion = fechaContratacion;
+                    mostrarNotificacion('Empleado actualizado exitosamente.', 'success');
+                }
+                idEditandoEmpleado = null;
+            } else {
+                const nuevoId = Empleados.length > 0 ? Math.max(...Empleados.map(e => e.id)) + 1 : 1;
+                const nuevoEmpleado = { id: nuevoId, nombre, cargo, salario, fechaContratacion };
+                Empleados.push(nuevoEmpleado);
+                mostrarNotificacion('Empleado registrado exitosamente.', 'success');
+            }
+            guardarDatos();
+            renderizarTablas();
+            document.getElementById('form-empleado').reset();
+            document.querySelector('#card-empleado-registro h3').textContent = 'Registrar Empleado';
+            document.querySelector('#form-empleado button').textContent = 'Registrar Empleado';
+        }
+
+        function cargarEmpleadoParaEditar(id) {
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden editar empleados.', 'danger');
+                return;
+            }
+            const empleado = Empleados.find(e => e.id === id);
+            if (empleado) {
+                idEditandoEmpleado = id;
+                document.getElementById('nombre-empleado').value = empleado.nombre;
+                document.getElementById('cargo-empleado').value = empleado.cargo;
+                document.getElementById('salario-empleado').value = empleado.salario;
+                document.getElementById('fecha-contratacion').value = empleado.fechaContratacion;
+                document.querySelector('#card-empleado-registro h3').textContent = 'Editar Empleado (ID: ' + id + ')';
+                document.querySelector('#form-empleado button').textContent = 'Guardar Cambios';
+            }
+        }
+
+        function eliminarEmpleado(id) {
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden eliminar empleados.', 'danger');
+                return;
+            }
+            if (confirm('¿Está seguro de eliminar a este empleado?')) {
+                Empleados = Empleados.filter(e => e.id !== id);
+                guardarDatos();
+                renderizarTablas();
+                mostrarNotificacion('Empleado eliminado exitosamente.', 'success');
+            }
+        }
+        
+        // ---- Incidencias (Reglamento) ----
+
+        function registrarIncidencia() {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden registrar incidencias.', 'danger');
+                return;
+            }
+
+            const residente = document.getElementById('residente-incidencia').value;
+            const tipo = document.getElementById('tipo-incidencia').value;
+            const descripcion = document.getElementById('descripcion-incidencia').value;
+            const fecha = document.getElementById('fecha-incidencia').value;
+            
+            if (idEditandoIncidencia) {
+                // Modo Edición
+                const index = Incidencias.findIndex(i => i.id === idEditandoIncidencia);
+                if (index !== -1) {
+                    Incidencias[index].residente = residente;
+                    Incidencias[index].tipo = tipo;
+                    Incidencias[index].descripcion = descripcion;
+                    Incidencias[index].fecha = fecha;
+                    mostrarNotificacion('Incidencia actualizada exitosamente.', 'success');
+                }
+                idEditandoIncidencia = null;
+            } else {
+                // Modo Registro Nuevo
+                const nuevoId = Incidencias.length > 0 ? Math.max(...Incidencias.map(i => i.id)) + 1 : 1;
+                const nuevaIncidencia = { id: nuevoId, residente, tipo, descripcion, fecha, estado: 'Pendiente' };
+                Incidencias.push(nuevaIncidencia);
+                mostrarNotificacion('Incidencia registrada exitosamente.', 'success');
+            }
+
+            guardarDatos();
+            renderizarTablas();
+            actualizarResumenDashboard();
+            document.getElementById('form-incidencia').reset();
+            document.querySelector('#card-incidencia-registro h3').textContent = 'Registrar Incidencia';
+            document.querySelector('#form-incidencia button').textContent = 'Registrar Incidencia';
+        }
+
+        function cargarIncidenciaParaEditar(id) {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden editar incidencias.', 'danger');
+                return;
+            }
+
+            const incidencia = Incidencias.find(i => i.id === id);
+            if (incidencia) {
+                idEditandoIncidencia = id;
+                document.getElementById('residente-incidencia').value = incidencia.residente;
+                document.getElementById('tipo-incidencia').value = incidencia.tipo;
+                document.getElementById('descripcion-incidencia').value = incidencia.descripcion;
+                document.getElementById('fecha-incidencia').value = incidencia.fecha;
+                
+                // Cambiar el texto del formulario
+                document.querySelector('#card-incidencia-registro h3').textContent = 'Editar Incidencia (ID: ' + id + ')';
+                document.querySelector('#form-incidencia button').textContent = 'Guardar Cambios';
+            }
+        }
+
+        function eliminarIncidencia(id) {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden eliminar incidencias.', 'danger');
+                return;
+            }
+
+            if (confirm('¿Está seguro de eliminar este registro de incidencia?')) {
+                Incidencias = Incidencias.filter(i => i.id !== id);
+                guardarDatos();
+                renderizarTablas();
+                actualizarResumenDashboard();
+                mostrarNotificacion('Incidencia eliminada exitosamente.', 'success');
+            }
+        }
+
+        function marcarIncidenciaResuelta(id) {
+            // Permitir a Admin y Staff
+            if (userRole !== 'admin' && userRole !== 'staff') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores o Staff pueden marcar incidencias como resueltas.', 'danger');
+                return;
+            }
+            
+            const incidenciaIndex = Incidencias.findIndex(i => i.id === id);
+            if (incidenciaIndex !== -1 && Incidencias[incidenciaIndex].estado !== 'Resuelta') {
+                Incidencias[incidenciaIndex].estado = 'Resuelta';
+                guardarDatos();
+                renderizarTablas(); // ⬅️ IMPORTANTE: Llama para ocultar la resuelta
+                actualizarResumenDashboard();
+                mostrarNotificacion('Incidencia marcada como resuelta exitosamente.', 'success');
+            } else if (incidenciaIndex !== -1) {
+                mostrarNotificacion('Esta incidencia ya estaba marcada como resuelta.', 'warning');
+            } else {
+                mostrarNotificacion('Incidencia no encontrada.', 'danger');
+            }
+        }
+
+        // ---- Residentes ----
+        function registrarResidente() {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden registrar/editar residentes.', 'danger');
+                return;
+            }
+
+            const nombre = document.getElementById('nombre-residente').value;
+            const unidad = document.getElementById('unidad-residente').value;
+            const rol = document.getElementById('rol-residente').value;
+            const telefono = document.getElementById('telefono-residente').value;
+            
+            // Validación simple para evitar unidades duplicadas si no se está editando
+            const unidadExiste = ResidentesData.some(r => r.unidad.toLowerCase() === unidad.toLowerCase() && r.id !== idEditandoResidente);
+            if (unidadExiste) {
+                mostrarNotificacion(`La unidad ${unidad} ya está registrada.`, 'danger');
+                return;
+            }
+
+            if (idEditandoResidente) {
+                // Modo Edición
+                const index = ResidentesData.findIndex(r => r.id === idEditandoResidente);
+                if (index !== -1) {
+                    ResidentesData[index].nombre = nombre;
+                    ResidentesData[index].unidad = unidad;
+                    ResidentesData[index].rol = rol;
+                    ResidentesData[index].telefono = telefono;
+                    mostrarNotificacion('Residente actualizado exitosamente.', 'success');
+                }
+                idEditandoResidente = null;
+            } else {
+                // Modo Registro Nuevo
+                const nuevoId = ResidentesData.length > 0 ? Math.max(...ResidentesData.map(r => r.id)) + 1 : 1;
+                const nuevoResidente = { id: nuevoId, nombre, unidad, rol, telefono };
+                ResidentesData.push(nuevoResidente);
+                mostrarNotificacion('Residente registrado exitosamente.', 'success');
+            }
+
+            guardarDatos();
+            actualizarSelectsResidentes(); // Actualizar los dropdowns de cuotas e incidencias
+            renderizarTablas();
+            document.getElementById('form-residente').reset();
+            document.querySelector('#card-residente-registro h3').textContent = 'Registrar Residente';
+            document.querySelector('#form-residente button').textContent = 'Registrar Residente';
+        }
+
+        function cargarResidenteParaEditar(id) {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden editar residentes.', 'danger');
+                return;
+            }
+
+            const residente = ResidentesData.find(r => r.id === id);
+            if (residente) {
+                idEditandoResidente = id;
+                document.getElementById('nombre-residente').value = residente.nombre;
+                document.getElementById('unidad-residente').value = residente.unidad;
+                document.getElementById('rol-residente').value = residente.rol;
+                document.getElementById('telefono-residente').value = residente.telefono;
+                
+                // Cambiar el texto del formulario
+                document.querySelector('#card-residente-registro h3').textContent = 'Editar Residente (ID: ' + id + ')';
+                document.querySelector('#form-residente button').textContent = 'Guardar Cambios';
+            }
+        }
+
+        function eliminarResidente(id) {
+            // Permitir solo al administrador
+            if (userRole !== 'admin') {
+                mostrarNotificacion('Permiso denegado. Solo Administradores pueden eliminar residentes.', 'danger');
+                return;
+            }
+
+            if (confirm('¿Está seguro de eliminar este registro de residente?')) {
+                ResidentesData = ResidentesData.filter(r => r.id !== id);
+                guardarDatos();
+                actualizarSelectsResidentes(); // Actualizar los dropdowns de cuotas e incidencias
+                renderizarTablas();
+                mostrarNotificacion('Residente eliminado exitosamente.', 'success');
+            }
+        }
+
+
+        // --- 5. Funciones de Renderizado (Actualizadas con control de roles) ---
+
+        /** Renderiza todas las tablas de datos desde los arrays globales */
+        function renderizarTablas() {
+            // Determinar si mostrar acciones CRUD
+            const puedeHacerCRUD = userRole === 'admin';
+            const puedeMarcarHecho = userRole === 'admin' || userRole === 'staff';
+
+            // ---- Tabla Mantenimiento ----
+            const tablaMantenimiento = document.querySelector('#tabla-mantenimiento tbody');
+            tablaMantenimiento.innerHTML = '';
+            
+            // ⬅️ LA CLAVE: Mostrar solo los que NO están Completados
+            Mantenimientos.filter(m => m.estado !== 'Completado').forEach(m => {
+                const fila = document.createElement('tr');
+                fila.setAttribute('data-id', m.id);
+                let acciones = '';
+
+                // Botón Completar (Admin o Staff)
+                // El estado será siempre 'Pendiente' porque ya filtramos los 'Completado'
+                if (puedeMarcarHecho) {
+                    acciones += `<button class="btn btn-success" onclick="marcarMantenimientoCompletado(${m.id})">Completar</button>`;
+                }
+
+                // Acciones CRUD (Solo Admin)
+                if (puedeHacerCRUD) {
+                    acciones += `
+                        <button class="btn" onclick="cargarMantenimientoParaEditar(${m.id})">Editar</button>
+                        <button class="btn btn-danger" onclick="eliminarMantenimiento(${m.id})">Eliminar</button>
+                    `;
+                }
+                
+                fila.innerHTML = `
+                    <td>${m.area}</td>
+                    <td>${m.fecha}</td>
+                    <td>${m.descripcion}</td>
+                    <td><span style="color: var(--warning-color)">${m.estado}</span></td>
+                    <td>${acciones}</td>
+                `;
+                tablaMantenimiento.appendChild(fila);
+            });
+
+            // ---- Tabla Cuotas ----
+const tablaCuotas = document.querySelector('#tabla-cuotas tbody');
+tablaCuotas.innerHTML = '';
+Cuotas.forEach(c => {
+    
+    let statusHTML = ''; // Variable para almacenar el HTML completo del estado
+    let acciones = '';
+
+    if (c.monto < 0) {
+        // 🚀 Aplicamos la clase CSS exclusiva
+        statusHTML = `<span class="status-gasto">Gasto</span>`; 
+    } else {
+        // Mantenemos el estilo inline para los estados 'Pagada' y 'Pendiente' existentes
+        const estadoColor = c.estado === 'Pagada' ? 'var(--success-color)' : (c.estado === 'Pendiente' ? 'var(--accent-color)' : 'var(--warning-color)');
+        statusHTML = `<span style="color: ${estadoColor}">${c.estado}</span>`;
+        
+        // Botón Pagar (Admin o Staff) - Solo para ingresos
+        if (c.estado !== 'Pagada' && puedeMarcarHecho) {
+            acciones += `<button class="btn btn-success" onclick="marcarCuotaPagada(${c.id})">Pagar</button>`;
+        }
+    }
+    
+    // Acciones CRUD (Solo Admin) - Solo permitir editar/eliminar cuotas, no los gastos
+    if (c.monto > 0 && puedeHacerCRUD) { 
+        acciones += `
+            <button class="btn" onclick="cargarCuotaParaEditar(${c.id})">Editar</button>
+            <button class="btn btn-danger" onclick="eliminarCuota(${c.id})">Eliminar</button>
+        `;
+    }
+
+    const fila = document.createElement('tr');
+    fila.setAttribute('data-id', c.id);
+    fila.innerHTML = `
+        <td>${c.residente}</td>
+        <td>$${c.monto.toFixed(2)}</td> <td>${c.vencimiento}</td>
+        <td>${statusHTML}</td> 
+        <td>${acciones}</td>
+    `;
+    tablaCuotas.appendChild(fila);
+});
+            // ---- Tabla Empleados ----
+            const tablaEmpleados = document.querySelector('#tabla-empleados tbody');
+            tablaEmpleados.innerHTML = '';
+            Empleados.forEach(e => {
+                const fila = document.createElement('tr');
+                fila.setAttribute('data-id', e.id);
+                let acciones = '';
+                
+                // Acciones CRUD (Solo Admin)
+                if (puedeHacerCRUD) {
+                    acciones = `
+                        <button class="btn" onclick="cargarEmpleadoParaEditar(${e.id})">Editar</button>
+                        <button class="btn btn-danger" onclick="eliminarEmpleado(${e.id})">Eliminar</button>
+                    `;
+                }
+
+                fila.innerHTML = `
+                    <td>${e.nombre}</td>
+                    <td>${e.cargo}</td>
+                    <td>$${e.salario.toFixed(2)}</td>
+                    <td>${e.fechaContratacion}</td>
+                    <td>${acciones}</td>
+                `;
+                tablaEmpleados.appendChild(fila);
+            });
+
+            // ---- Tabla Incidencias ----
+            const tablaIncidencias = document.querySelector('#tabla-incidencias tbody');
+            tablaIncidencias.innerHTML = '';
+            
+            // ⬅️ LA CLAVE: Mostrar solo las que NO están Resueltas
+            Incidencias.filter(i => i.estado !== 'Resuelta').forEach(i => {
+                const estadoColor = 'var(--accent-color)'; // Si se está mostrando, es 'Pendiente'
+                const fila = document.createElement('tr');
+                fila.setAttribute('data-id', i.id);
+                let acciones = '';
+                
+                // Botón Marcar como Resuelta (Admin o Staff)
+                // El botón siempre aparecerá porque ya filtramos las resueltas
+                if (puedeMarcarHecho) {
+                    acciones += `<button class="btn btn-success" onclick="marcarIncidenciaResuelta(${i.id})">Marcar como Resuelta</button>`;
+                }
+
+                // Acciones CRUD (Solo Admin)
+                if (puedeHacerCRUD) {
+                    acciones += `
+                        <button class="btn" onclick="cargarIncidenciaParaEditar(${i.id})">Editar</button>
+                        <button class="btn btn-danger" onclick="eliminarIncidencia(${i.id})">Eliminar</button>
+                    `;
+                }
+
+                fila.innerHTML = `
+                    <td>${i.residente}</td>
+                    <td>${i.tipo}</td>
+                    <td>${i.descripcion}</td>
+                    <td>${i.fecha}</td>
+                    <td><span style="color: ${estadoColor}">${i.estado}</span></td>
+                    <td>${acciones}</td>
+                `;
+                tablaIncidencias.appendChild(fila);
+            });
+
+            // ---- Tabla Residentes ----
+            const tablaResidentes = document.querySelector('#tabla-residentes tbody');
+            tablaResidentes.innerHTML = '';
+            ResidentesData.forEach(r => {
+                const fila = document.createElement('tr');
+                fila.setAttribute('data-id', r.id);
+                let acciones = '';
+
+                // Acciones CRUD (Solo Admin)
+                if (puedeHacerCRUD) {
+                    acciones += `
+                        <button class="btn" onclick="cargarResidenteParaEditar(${r.id})">Editar</button>
+                        <button class="btn btn-danger" onclick="eliminarResidente(${r.id})">Eliminar</button>
+                    `;
+                }
+
+                fila.innerHTML = `
+                    <td>${r.nombre}</td>
+                    <td>${r.unidad}</td>
+                    <td>${r.rol}</td>
+                    <td>${r.telefono}</td>
+                    <td>${acciones}</td>
+                `;
+                tablaResidentes.appendChild(fila);
+            });
+
+
+            aplicarFiltros(); // Aplicar filtros después de renderizar
+
+            // Mostrar u ocultar formularios de registro según el rol
+            const cardsAdmin = document.querySelectorAll('#card-mantenimiento-registro, #card-cuota-registro, #card-gasto-registro, #card-empleado-registro, #card-incidencia-registro, #card-residente-registro');
+            cardsAdmin.forEach(card => {
+                if (userRole === 'admin') {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+        
+        // --- 6. Funciones de Resumen y Dashboard ---
+
+        function actualizarResumenFinanciero() {
+            let ingresosTotales = Cuotas.filter(c => c.monto > 0 && c.estado === 'Pagada').reduce((sum, c) => sum + c.monto, 0);
+            let gastosTotales = Cuotas.filter(c => c.monto < 0).reduce((sum, c) => sum + Math.abs(c.monto), 0);
+            let balance = ingresosTotales - gastosTotales;
+            
+            // Morosidad
+            const cuotasPendientesObj = Cuotas.filter(c => c.monto > 0 && c.estado === 'Pendiente');
+            const morososCount = cuotasPendientesObj.length;
+            const morososMonto = cuotasPendientesObj.reduce((sum, c) => sum + c.monto, 0);
+
+            // Reportes Operacionales
+            const month = new Date().getMonth();
+            const year = new Date().getFullYear();
+            
+            const mantenimientosMes = Mantenimientos.filter(m => {
+                const date = new Date(m.fecha);
+                return date.getMonth() === month && date.getFullYear() === year;
+            });
+            const incidenciasMes = Incidencias.filter(i => {
+                const date = new Date(i.fecha);
+                return date.getMonth() === month && date.getFullYear() === year;
+            });
+            
+            const mantenimientosCompletadosMes = mantenimientosMes.filter(m => m.estado === 'Completado').length;
+            const incidenciasResueltasMes = incidenciasMes.filter(i => i.estado === 'Resuelta').length;
+
+
+            // Actualizar Resumen Financiero (Finanzas)
+            document.getElementById('ingresos-totales').textContent = ingresosTotales.toFixed(2);
+            document.getElementById('gastos-totales').textContent = gastosTotales.toFixed(2);
+            document.getElementById('balance-total').textContent = balance.toFixed(2);
+
+            // Actualizar Resumen Dashboard (Dashboard)
+            document.getElementById('balance-actual').textContent = balance.toFixed(2);
+            document.getElementById('cuotas-pendientes').textContent = morososCount;
+            
+            // Mantenimiento (Dashboard)
+            const mantenimientoPendiente = Mantenimientos.filter(m => m.estado !== 'Completado').length;
+            document.getElementById('solicitudes-pendientes').textContent = mantenimientoPendiente;
+            document.getElementById('areas-mantenimiento').textContent = Mantenimientos.filter(m => m.estado === 'Pendiente').length;
+            
+            // Incidencias (Dashboard)
+            const incidenciasPendientes = Incidencias.filter(i => i.estado === 'Pendiente').length;
+            const incidenciasResueltas = Incidencias.filter(i => i.estado === 'Resuelta').length;
+            
+            document.getElementById('incidencias-reportadas').textContent = incidenciasPendientes + incidenciasResueltas;
+            document.getElementById('incidencias-resueltas').textContent = incidenciasResueltas;
+            
+            // Actualizar Reportes (Reportes)
+            document.getElementById('morosos-count').textContent = morososCount;
+            document.getElementById('morosos-monto').textContent = morososMonto.toFixed(2);
+            document.getElementById('reporte-ingresos').textContent = ingresosTotales.toFixed(2); // Usando totales anuales por simplicidad
+            document.getElementById('reporte-gastos').textContent = gastosTotales.toFixed(2);
+            document.getElementById('reporte-balance').textContent = balance.toFixed(2);
+            document.getElementById('reporte-mantenimiento-ok').textContent = mantenimientosCompletadosMes;
+            document.getElementById('reporte-incidencias-ok').textContent = incidenciasResueltasMes;
+        }
+
+        function actualizarResumenDashboard() {
+            // Esta función ahora solo llama a la función financiera, que actualiza todos los resúmenes
+            actualizarResumenFinanciero(); 
+        }
+
+        // --- 7. Funciones de Autenticación y Roles ---
+        
+        function handleLogin(username, password) {
+            if (USERS[username] && USERS[username].password === password) {
+                userRole = USERS[username].role;
+                currentUsername = username;
+
+                document.getElementById('login-container').classList.add('hidden');
+                document.getElementById('system-content').classList.remove('hidden');
+
+                // Mostrar/Ocultar "Configuración de Cuenta" solo para admin
+                if (userRole === 'admin') {
+                    document.getElementById('card-cambio-password').classList.remove('hidden');
+                } else {
+                    document.getElementById('card-cambio-password').classList.add('hidden');
+                }
+
+                cargarDatosIniciales();
+                renderizarTablas();
+                actualizarResumenDashboard();
+                mostrarSeccion('dashboard');
+                
+                mostrarNotificacion(`Bienvenido, ${username} (${userRole.toUpperCase()}).`, 'success');
+
+            } else {
+                const loginMessage = document.getElementById('login-message');
+                loginMessage.textContent = 'Usuario o contraseña incorrectos.';
+                loginMessage.classList.remove('hidden');
+                setTimeout(() => { loginMessage.classList.add('hidden'); }, 3000);
+            }
+        }
+        
+        function handleRegister() {
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            const registerMessage = document.getElementById('register-message');
+            
+            if (password !== confirmPassword) {
+                registerMessage.textContent = 'Las contraseñas no coinciden.';
+                registerMessage.classList.remove('hidden');
+                return;
+            }
+
+            if (USERS[username]) {
+                registerMessage.textContent = 'El nombre de usuario ya existe. Intente con otro.';
+                registerMessage.classList.remove('hidden');
+                return;
+            }
+
+            // Registrar con rol de Residente por defecto
+            USERS[username] = { password: password, role: 'residente' };
+            guardarDatos();
+            
+            document.getElementById('register-form').reset();
+            registerMessage.className = 'alert alert-success';
+            registerMessage.textContent = 'Registro exitoso. Ahora puede iniciar sesión.';
+            registerMessage.classList.remove('hidden');
+            
+            setTimeout(() => { 
+                document.getElementById('toggle-login').click(); // Volver al login
+                registerMessage.classList.add('hidden');
+            }, 3000);
+        }
+
+        function cambiarPasswordAdmin(e) {
+            e.preventDefault();
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmNewPassword = document.getElementById('confirm-new-password').value;
+
+            if (currentUsername !== 'admin' || userRole !== 'admin') {
+                mostrarNotificacion('Error de permiso. Solo el administrador puede cambiar esta contraseña.', 'danger');
+                return;
+            }
+
+            if (USERS[currentUsername].password !== currentPassword) {
+                mostrarNotificacion('La contraseña actual es incorrecta.', 'danger');
+                return;
+            }
+
+            if (newPassword !== confirmNewPassword) {
+                mostrarNotificacion('La nueva contraseña y su confirmación no coinciden.', 'danger');
+                return;
+            }
+
+            if (newPassword.length < 4) {
+                 mostrarNotificacion('La nueva contraseña debe tener al menos 4 caracteres.', 'danger');
+                 return;
+            }
+
+            USERS[currentUsername].password = newPassword;
+            guardarDatos();
+            mostrarNotificacion('Contraseña de administrador cambiada exitosamente.', 'success');
+            document.getElementById('form-cambiar-password').reset();
+        }
+
+        function mostrarSeccion(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) targetSection.classList.remove('hidden');
+
+            document.querySelectorAll('.menu-link, .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`[data-section="${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        function aplicarFiltros() {
+            // Lógica de filtros simple (se puede expandir si es necesario)
+            const filtroMantenimiento = document.getElementById('filtro-mantenimiento')?.value.toLowerCase() || '';
+            const filtroCuotas = document.getElementById('filtro-cuotas')?.value.toLowerCase() || '';
+            const filtroEmpleados = document.getElementById('filtro-empleados')?.value.toLowerCase() || '';
+            const filtroIncidencias = document.getElementById('filtro-incidencias')?.value.toLowerCase() || '';
+            const filtroResidentes = document.getElementById('filtro-residentes')?.value.toLowerCase() || '';
+
+            // Filtro Mantenimiento
+            document.querySelectorAll('#tabla-mantenimiento tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                // Solo muestra si pasa el filtro Y si el estado NO es 'Completado' (aunque ya filtramos en el renderizado, este es para el input de búsqueda)
+                const isHiddenBySearch = !text.includes(filtroMantenimiento);
+                row.style.display = isHiddenBySearch ? 'none' : '';
+            });
+
+            // Filtro Cuotas
+            document.querySelectorAll('#tabla-cuotas tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filtroCuotas) ? '' : 'none';
+            });
+
+            // Filtro Empleados
+            document.querySelectorAll('#tabla-empleados tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filtroEmpleados) ? '' : 'none';
+            });
+
+            // Filtro Incidencias
+            document.querySelectorAll('#tabla-incidencias tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                // Solo muestra si pasa el filtro Y si el estado NO es 'Resuelta'
+                const isHiddenBySearch = !text.includes(filtroIncidencias);
+                row.style.display = isHiddenBySearch ? 'none' : '';
+            });
+            
+            // Filtro Residentes
+            document.querySelectorAll('#tabla-residentes tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filtroResidentes) ? '' : 'none';
+            });
+        }
+
+        // --- 8. Event Listeners y Inicialización ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializar USERS (cargar admin y staff si no existen)
+            cargarDatosIniciales();
+            
+            // Event Listeners de Login/Registro
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                handleLogin(username, password);
+            });
+
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleRegister();
+            });
+
+            document.getElementById('toggle-register').addEventListener('click', function() {
+                document.getElementById('login-form-wrapper').classList.add('hidden');
+                document.getElementById('register-form-wrapper').classList.remove('hidden');
+            });
+
+            document.getElementById('toggle-login').addEventListener('click', function() {
+                document.getElementById('register-form-wrapper').classList.add('hidden');
+                document.getElementById('login-form-wrapper').classList.remove('hidden');
+            });
+
+            // Navegación (Sidebar y Header)
+            document.querySelectorAll('.menu-link, .nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    mostrarSeccion(sectionId);
+                });
+            });
+
+            // Manejar formularios
+            document.getElementById('form-mantenimiento').addEventListener('submit', function(e) { e.preventDefault(); registrarMantenimiento(); });
+            document.getElementById('form-cuota').addEventListener('submit', function(e) { e.preventDefault(); registrarCuota(); });
+            document.getElementById('form-gasto').addEventListener('submit', function(e) { e.preventDefault(); registrarGasto(); });
+            document.getElementById('form-empleado').addEventListener('submit', function(e) { e.preventDefault(); registrarEmpleado(); });
+            document.getElementById('form-incidencia').addEventListener('submit', function(e) { e.preventDefault(); registrarIncidencia(); });
+            document.getElementById('form-residente').addEventListener('submit', function(e) { e.preventDefault(); registrarResidente(); });
+            document.getElementById('form-cambiar-password').addEventListener('submit', cambiarPasswordAdmin);
+            
+            // Cerrar Sesión
+            document.getElementById('logout-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('⚠️ ¿Está seguro de cerrar sesión?')) {
+                    // Limpiar el estado de la sesión y recargar
+                    userRole = null;
+                    currentUsername = null;
+                    window.location.reload(); 
+                }
+            });
+
+            // Event Listeners para filtros
+            document.getElementById('filtro-mantenimiento')?.addEventListener('input', aplicarFiltros);
+            document.getElementById('filtro-cuotas')?.addEventListener('input', aplicarFiltros);
+            document.getElementById('filtro-empleados')?.addEventListener('input', aplicarFiltros);
+            document.getElementById('filtro-incidencias')?.addEventListener('input', aplicarFiltros);
+            document.getElementById('filtro-residentes')?.addEventListener('input', aplicarFiltros);
+        });
+    </script>
+</body>
+</html>
